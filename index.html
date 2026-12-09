@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lea's Monitoring System - Activity 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>LEA'S MONITORING SYSTEM</h1>
+    <p>ESP32 DHT11 + PIR Firebase Monitoring Dashboard</p>
+  </div>
+
+  <div class="connection-status">
+    <span id="connectionDot" class="status-dot"></span>
+    <span id="connectionStatus">Connecting...</span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <div class="main-layout">
+
+    <div class="main-content">
+
+      <section class="current-section">
+
+        <div class="sensor-card temperature-card">
+          <div class="sensor-icon">🌡️</div>
+          <h2>Temperature</h2>
+          <div id="currentTemperature" class="sensor-value">-- °C</div>
+          <p>Current temperature</p>
+        </div>
+
+        <div class="sensor-card humidity-card">
+          <div class="sensor-icon">💧</div>
+          <h2>Humidity</h2>
+          <div id="currentHumidity" class="sensor-value">-- %</div>
+          <p>Current humidity</p>
+        </div>
+
+      </section>
+
+      <section class="card graph-section">
+        <div class="section-heading">
+          <div>
+            <h2>Sensor Graph</h2>
+            <p>Temperature and humidity readings</p>
+          </div>
+
+          <select id="graphDate">
+            <option value="">Waiting for dates...</option>
+          </select>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card history-section">
+
+        <div class="section-heading">
+          <div>
+            <h2>Sensor History</h2>
+            <p>Recorded temperature and humidity</p>
+          </div>
+
+          <select id="historyDate">
+            <option value="">Waiting for dates...</option>
+          </select>
+        </div>
+
+        <div id="historyContent" class="history-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTable">
+                <tr>
+                  <td colspan="4">Waiting for sensor data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p id="recordCount" class="record-count">0 records</p>
+        </div>
+
+        <button id="toggleHistory" class="secondary-button">
+          Hide History
+        </button>
+
+      </section>
+
+    </div>
+
+    <aside class="sidebar">
+
+      <section class="card relay-section">
+
+        <div class="relay-heading">
+          <h2>LED Controls</h2>
+          <p>Independent manual LED control</p>
+        </div>
+
+        <div class="motion-card">
+          <div class="sensor-icon">🚶</div>
+          <h3>PIR Motion Sensor</h3>
+          <span id="motionStatus" class="motion-status motion-inactive">
+            NO MOTION
+          </span>
+          <p>Both LEDs turn ON when motion is detected.</p>
+        </div>
+
+        <div class="relay-card">
+          <div class="sensor-icon">💡</div>
+          <h3>LED 1</h3>
+          <p>Independent LED 1 Control</p>
+
+          <span id="relay1Status" class="relay-state off">OFF</span>
+
+          <p id="relay1Manual" class="manual-label">
+            Manual Setting: OFF
+          </p>
+
+          <button
+            id="relay1Button"
+            class="relay-button"
+            onclick="toggleLed(1)">
+            TURN MANUAL ON
+          </button>
+        </div>
+
+        <div class="relay-card">
+          <div class="sensor-icon">💡</div>
+          <h3>LED 2</h3>
+          <p>Independent LED 2 Control</p>
+
+          <span id="relay2Status" class="relay-state off">OFF</span>
+
+          <p id="relay2Manual" class="manual-label">
+            Manual Setting: OFF
+          </p>
+
+          <button
+            id="relay2Button"
+            class="relay-button"
+            onclick="toggleLed(2)">
+            TURN MANUAL ON
+          </button>
+        </div>
+
+        <p id="ledMessage" class="led-message"></p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <section class="card wifi-section">
+    <div>
+      <h2>WiFi Settings</h2>
+      <p>Change the ESP32 WiFi connection.</p>
+    </div>
+
+    <a href="/change-wifi" class="wifi-button">
+      CHANGE WIFI
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <p>LEA'S MONITORING SYSTEM | ESP32 DHT11 + PIR</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
